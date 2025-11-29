@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Rete Neurale - Mini Sito</title>
+    <style>
+        /* Reset di base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: #f0f4f8; /* sfondo chiaro */
+            color: #333;
+            line-height: 1.8;
+            padding: 0;
+            margin: 0;
+            transition: background-color 0.3s ease;
+        }
+
+        header {
+            background: linear-gradient(to right, #f44336, #ff9800); /* Gradiente vibrante */
+            color: white;
+            text-align: center;
+            padding: 50px 20px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            border-radius: 0 0 15px 15px;
+        }
+
+        header h1 {
+            font-size: 3.5rem;
+            letter-spacing: 3px;
+            font-weight: bold;
+            text-transform: uppercase;
+            color: #fff;
+            margin-bottom: 15px;
+        }
+
+        nav {
+            background-color: #333;
+            padding: 15px 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 15px 30px;
+            margin: 0 10px;
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+            font-weight: bold;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+            border-radius: 10px;
+        }
+
+        nav a:hover {
+            background-color: #f44336;
+            color: white;
+            transform: scale(1.1);
+        }
+
+        main {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            margin-top: 30px;
+            gap: 40px;
+            padding: 40px;
+        }
+
+        section {
+            background: #fff;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            width: 400px;
+            min-height: 400px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        section:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        section h2 {
+            font-size: 2.2rem;
+            color: #333;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        p {
+            font-size: 1.4rem; /* Più ampio per una lettura migliore */
+            color: #555;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        img {
+            width: 100%;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        .simulatore input, .simulatore button {
+            font-size: 1.2rem;
+            padding: 15px;
+            width: 100%;
+            margin: 10px 0;
+            border-radius: 8px;
+            border: 2px solid #ddd;
+            box-sizing: border-box;
+            transition: all 0.3s ease;
+        }
+
+        .simulatore input:focus {
+            border-color: #f44336;
+            outline: none;
+            box-shadow: 0 0 8px rgba(244, 67, 54, 0.5);
+        }
+
+        .simulatore button {
+            background: #f44336;
+            color: white;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+
+        .simulatore button:hover {
+            background-color: #ff5722;
+            transform: scale(1.05);
+        }
+
+        /* Neurone (Lampadina) */
+        .lampadina {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: #ddd;
+            margin-top: 30px;
+            transition: background 0.5s ease, transform 0.3s ease;
+        }
+
+        /* Stato lampadina accesa */
+        .lampadina.accesa {
+            background: #FFD700;
+        }
+
+        /* Stato lampadina spenta */
+        .lampadina.spenta {
+            background: #ddd;
+        }
+
+        /* Animazione ciclica dei colori del neurone */
+        @keyframes colorChange {
+            0% { background-color: #ffeb3b; } /* Giallo */
+            25% { background-color: #4caf50; } /* Verde */
+            50% { background-color: #f44336; } /* Rosso */
+            75% { background-color: #9c27b0; } /* Viola */
+            100% { background-color: #ffeb3b; } /* Giallo */
+        }
+
+        #citta {
+            background: linear-gradient(to bottom, #2196f3, #00bcd4); /* Sfumature di blu */
+            color: white;
+            text-align: center;
+            padding: 60px 20px;
+            margin-top: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        #citta h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 40px;
+            border-top: 3px solid #f44336;
+        }
+
+        footer p {
+            font-size: 1.1rem;
+        }
+
+        /* Layout responsive */
+        @media (max-width: 768px) {
+            main {
+                flex-direction: column;
+                gap: 30px;
+            }
+
+            section {
+                width: 80%;
+                max-width: 500px;
+                margin: 0 auto;
+            }
+
+            header h1 {
+                font-size: 2.5rem;
+            }
+        }
+
+        /* Colori di sfondo per le sezioni */
+        #teoria {
+            background-color: #e1f5fe; /* Azzurro chiaro */
+        }
+
+        #simulatore {
+            background-color: #fce4ec; /* Rosa chiaro */
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>La Rete Neurale</h1>
+    </header>
+
+    <nav>
+        <a href="#teoria">Teoria</a>
+        <a href="#simulatore">Simulatore</a>
+        <a href="#citta">Città di Neuronia</a>
+    </nav>
+
+    <main>
+        <!-- Sezione Teoria -->
+        <section id="teoria">
+            <h2>Cos'è un Neurone Artificiale?</h2>
+            <p>Un neurone artificiale è un componente di una rete neurale che imita il comportamento di un neurone biologico. Esso riceve degli <strong>input</strong>, li elabora con dei pesi e una soglia, e decide se attivarsi o meno.</p>
+            <p>Il neurone ha tre parti principali:</p>
+            <ul>
+                <li><strong>Input:</strong> Sono i dati che entrano nel neurone.</li>
+                <li><strong>Pesi:</strong> Sono i valori che determinano l'importanza di ciascun input.</li>
+                <li><strong>Soglia:</strong> È un valore che, se superato dalla somma degli input ponderati, attiva il neurone.</li>
+            </ul>
+            <img src="https://static.wixstatic.com/media/3c029f_d8451d74aa75405ba68c8b62068e59f5~mv2.jpg/v1/fill/w_524,h_314,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/3c029f_d8451d74aa75405ba68c8b62068e59f5~mv2.jpg" alt="Rete Neurale" />
+        </section>
+
+        <!-- Sezione Simulatore -->
+        <section id="simulatore" class="simulatore">
+            <h2>Simula il Neurone</h2>
+            <p>Inserisci due numeri per vedere se il neurone si attiva. Il neurone si accende (giallo) se il risultato supera la soglia!</p>
+            <input type="number" id="input1" placeholder="Numero 1" />
+            <input type="number" id="input2" placeholder="Numero 2" />
+            <button onclick="attivaNeurone()">Attiva Neurone</button>
+            <div id="lampadina" class="lampadina spenta"></div>
+        </section>
+
+        <!-- Sezione Città di Neuronia -->
+        <section id="citta">
+            <h2>La Città di Neuronia</h2>
+            <p>Benvenuti a Neuronia, una città virtuale dove ogni neurone lavora insieme agli altri per prendere decisioni. Ogni neurone è come un cittadino che contribuisce alla crescita della città!</p>
+            <img src="https://ilbolive.unipd.it/sites/default/files/2021-06/smart-city-citta-intelligenza-artificiale.jpg" alt="Città" />
+        </section>
+    </main>
+
+    <footer>
+        <p>Realizzato da Alessandro Calajò - Corso sull'Inteligenza Artificiale - 2025</p>
+    </footer>
+
+    <script>
+        // Funzione per attivare il neurone
+        function attivaNeurone() {
+            const input1 = parseFloat(document.getElementById("input1").value);
+            const input2 = parseFloat(document.getElementById("input2").value);
+            const lampadina = document.getElementById("lampadina");
+
+            // Soglia e pesi
+            const peso1 = 0.5;
+            const peso2 = 0.5;
+            const soglia = 1.0;
+
+            // Calcola la somma ponderata degli input
+            const somma = input1 * peso1 + input2 * peso2;
+
+            // Cambia colore ciclicamente durante il lavoro
+            lampadina.style.animation = "colorChange 2s linear infinite";
+
+            // Simula un ritardo per dare l'illusione che il neurone "lavori"
+            setTimeout(() => {
+                lampadina.style.animation = ""; // Ferma l'animazione
+
+                // Accende o spegne la lampadina in base alla somma
+                if (somma >= soglia) {
+                    lampadina.classList.remove("spenta");
+                    lampadina.classList.add("accesa");
+                } else {
+                    lampadina.classList.remove("accesa");
+                    lampadina.classList.add("spenta");
+                }
+            }, 2000); // Tempo per "lavorare"
+        }
+    </script>
+
+</body>
+</html>
